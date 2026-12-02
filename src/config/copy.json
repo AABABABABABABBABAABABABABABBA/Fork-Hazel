@@ -11,8 +11,8 @@
     "theme": {
         "dark": "Dark mode",
         "light": "Light mode",
-        "darkColor": "#241820",
-        "lightColor": "#ffd9ea"
+        "darkColor": "#102418",
+        "lightColor": "#c5e6c8"
     },
     "profile": {
         "avatarDiscord": "Show Kayte's Discord avatar",
@@ -36,7 +36,7 @@
     "skills": {
         "eyebrow": "stack",
         "title": "Skills",
-        "intro": "The tools I use to ship a full-stack product, from the layout to the API."
+        "intro": "Languages, frameworks, data, and the tooling around them. Grouped so the stack is easy to scan."
     },
     "projects": {
         "titleTag": "Projects | Kayte",

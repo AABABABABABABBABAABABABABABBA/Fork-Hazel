@@ -79,7 +79,7 @@ function applyTheme(next: "dark" | "light", persist: boolean): void {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (meta) {
         meta.content =
-            next === "dark" ? (colors?.darkColor ?? "#241820") : (colors?.lightColor ?? "#ffd9ea");
+            next === "dark" ? (colors?.darkColor ?? "#102418") : (colors?.lightColor ?? "#c5e6c8");
     }
 
     const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
@@ -245,6 +245,7 @@ function renderSkills(content: PublicContent): void {
         const name = document.createElement("h3");
         name.textContent = group.name;
         const list = document.createElement("ul");
+        list.className = "skill-chips";
         for (const item of group.items) {
             const entry = document.createElement("li");
             entry.textContent = item;
@@ -345,6 +346,7 @@ function renderButtons(content: PublicContent): void {
     image.width = 88;
     image.height = 31;
     image.alt = content.buttons.owner.alt;
+    image.loading = "eager";
     const hint = document.createElement("span");
     hint.textContent = content.buttons.owner.hint;
     owner.append(image, hint);
@@ -368,7 +370,7 @@ function renderButtons(content: PublicContent): void {
         picture.width = 88;
         picture.height = 31;
         picture.alt = button.alt;
-        picture.loading = "lazy";
+        picture.loading = "eager";
         if (button.href) {
             const anchor = document.createElement("a");
             anchor.href = button.href;

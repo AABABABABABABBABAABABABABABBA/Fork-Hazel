@@ -9,7 +9,8 @@ import Layout from "../layouts/Layout.astro";
     <div class="page-shell">
         <Header />
 
-        <main id="content" class="desktop-grid" aria-busy="true">
+        <main id="content" aria-busy="true">
+            <div class="desktop-grid">
             <aside class="left-column">
                 <ProfileCard />
                 <VisitorCounter />
@@ -31,9 +32,6 @@ import Layout from "../layouts/Layout.astro";
                         </div>
                     </div>
                 </article>
-                <section class="window skills-window" data-render="skills">
-                    <p class="loading-copy" data-copy="copy.status.loading"></p>
-                </section>
             </section>
 
             <aside class="right-column">
@@ -48,6 +46,10 @@ import Layout from "../layouts/Layout.astro";
                     <div class="window-body cool-links" data-render="links"></div>
                 </section>
             </aside>
+            </div>
+            <section class="window skills-window" data-render="skills">
+                <p class="loading-copy" data-copy="copy.status.loading"></p>
+            </section>
         </main>
     </div>
 </Layout>

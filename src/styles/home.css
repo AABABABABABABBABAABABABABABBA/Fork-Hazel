@@ -45,7 +45,7 @@
     border-radius: 18px;
     background:
         radial-gradient(circle at 25% 22%, white 0 2px, transparent 3px),
-        linear-gradient(135deg, #ffe4ef, #f8bad3);
+        linear-gradient(135deg, #e7f6ec, #b7dcc4);
     color: inherit;
     font: inherit;
     cursor: pointer;
@@ -79,8 +79,8 @@
     height: 48px;
     border: 3px solid var(--ink);
     border-radius: 6px;
-    background: #fff8d7;
-    box-shadow: inset 4px 4px #ffc8dd;
+    background: #f4fff0;
+    box-shadow: inset 4px 4px #b7dcc4;
 }
 
 .screen span {
@@ -200,8 +200,8 @@
 .counter {
     display: inline-block;
     padding: 4px 7px;
-    border: 2px inset #ffc4dc;
-    color: #ff82b4;
+    border: 2px inset #9dccab;
+    color: #7dffb0;
     background: #35242c;
     font-family: var(--pixel);
     font-size: 22px;
@@ -213,8 +213,8 @@
     font-size: 14px;
     line-height: 1.7;
     background:
-        linear-gradient(rgba(249, 219, 231, 0.94), rgba(249, 219, 231, 0.94)),
-        repeating-linear-gradient(0deg, transparent 0 23px, #facadd 23px 24px);
+        linear-gradient(rgba(231, 246, 236, 0.97), rgba(231, 246, 236, 0.97)),
+        repeating-linear-gradient(0deg, transparent 0 23px, #c9e6d0 23px 24px);
 }
 
 .welcome-heading {

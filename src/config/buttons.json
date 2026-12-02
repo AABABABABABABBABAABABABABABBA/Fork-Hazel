@@ -1,74 +1,122 @@
 [
     {
-        "src": "https://bomberfish.ca/button.gif",
-        "href": "https://bomberfish.ca"
-    },
-    {
-        "src": "https://izzytizzie.neocities.org/izzy.png",
-        "href": "https://izzytizzie.neocities.org",
-        "alt": "Izzy"
-    },
-    {
-        "src": "https://jew.bio/assets/images/gifs/bog.lat.gif",
-        "href": "https://jew.bio",
-        "alt": "bog"
-    },
-    {
-        "src": "https://lunarion31.dev/static/img/buttons/lumi.png",
-        "href": "https://lunarion31.dev"
-    },
-    {
-        "src": "https://tiago.zip/button.gif",
-        "href": "https://tiago.zip",
-        "alt": "tiago.zip"
-    },
-    {
-        "src": "https://minoa.cat/assets/images/buttons/minoa_88x31.png",
-        "href": "https://minoa.cat",
-        "alt": "minoa"
-    },
-    {
-        "src": "https://sundei.ee/sfa.gif",
-        "href": "https://sundei.ee/",
-        "alt": "sundei"
-    },
-    {
-        "src": "https://incr.easrng.net/badge?key=hazelcaffe",
-        "href": null,
-        "iframe": true
-    },
-
-    {
-        "file": "gay.gif",
-        "href": null
-    },
-    {
-        "file": "yuri.gif",
-        "href": "https://l.yuri.llc/watatabe"
-    },
-    {
-        "file": "miku.gif",
-        "href": "https://en.wikipedia.org/wiki/Hatsune_Miku"
-    },
-    {
-        "file": "diva.png",
-        "href": "https://store.steampowered.com/app/1761390/Hatsune_Miku_Project_DIVA_Mega_Mix/"
-    },
-
-    {
-        "file": "astro.png",
-        "href": "https://astro.build"
-    },
-    {
         "file": "rss.png",
-        "href": "https://qwq.sh/rss.xml"
+        "href": "/rss.xml",
+        "alt": "Valid RSS"
     },
     {
         "file": "atom.png",
-        "href": "https://qwq.sh/atom.xml"
+        "href": "/atom.xml",
+        "alt": "Valid Atom"
     },
     {
-        "file": "macos.gif",
-        "href": "https://www.apple.com/os/macos/?version=no-hero"
+        "file": "json.png",
+        "href": "/feed.json",
+        "alt": "JSON Feed"
+    },
+    {
+        "file": "html.png",
+        "href": "https://validator.w3.org/",
+        "alt": "W3C valid HTML"
+    },
+    {
+        "file": "css.png",
+        "href": "https://jigsaw.w3.org/css-validator/",
+        "alt": "W3C valid CSS"
+    },
+    {
+        "file": "wcag.png",
+        "href": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+        "alt": "WCAG accessibility"
+    },
+    {
+        "file": "semantic.png",
+        "href": "https://html.spec.whatwg.org/",
+        "alt": "Semantic HTML"
+    },
+    {
+        "file": "typescript.png",
+        "href": "https://www.typescriptlang.org/",
+        "alt": "Made with TypeScript"
+    },
+    {
+        "file": "astro.png",
+        "href": "https://astro.build/",
+        "alt": "Made with Astro"
+    },
+    {
+        "file": "node.png",
+        "href": "https://nodejs.org/",
+        "alt": "Powered by Node"
+    },
+    {
+        "file": "esm.png",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+        "alt": "ES modules"
+    },
+    {
+        "file": "pnpm.png",
+        "href": "https://pnpm.io/",
+        "alt": "pnpm"
+    },
+    {
+        "file": "biome.png",
+        "href": "https://biomejs.dev/",
+        "alt": "Biome"
+    },
+    {
+        "file": "git.png",
+        "href": "https://git-scm.com/",
+        "alt": "Git"
+    },
+    {
+        "file": "linux.png",
+        "href": "https://www.kernel.org/",
+        "alt": "Linux"
+    },
+    {
+        "file": "https.png",
+        "href": "https://qwq.sh",
+        "alt": "HTTPS"
+    },
+    {
+        "file": "rest.png",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "alt": "REST API"
+    },
+    {
+        "file": "cache.png",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+        "alt": "Cached responses"
+    },
+    {
+        "file": "responsive.png",
+        "href": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design",
+        "alt": "Responsive layout"
+    },
+    {
+        "file": "keyboard.png",
+        "href": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+        "alt": "Keyboard access"
+    },
+    {
+        "file": "utf8.png",
+        "href": "https://encoding.spec.whatwg.org/",
+        "alt": "UTF-8"
+    },
+    {
+        "file": "og.png",
+        "href": "https://ogp.me/",
+        "alt": "Open Graph"
+    },
+    {
+        "file": "sitemap.png",
+        "href": "/sitemap-index.xml",
+        "alt": "Sitemap"
+    },
+    {
+        "file": "darkmode.png",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme",
+        "alt": "Dark mode"
     }
 ]

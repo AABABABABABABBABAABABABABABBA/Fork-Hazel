@@ -23,6 +23,5 @@ These still say Hazel because renaming them would point at accounts, files, or c
 - Discord, TikTok, Instagram, YouTube, and Steam profile URLs that use `hazelcaffe`
 - X/Twitter `@hazelcaffed` (including the Twitter card `twitter:creator`)
 - Guestbook `https://hazelcaffe.atabook.org`
-- Visitor badge `https://incr.easrng.net/badge?key=hazelcaffe`
 - Canonical site origin `https://qwq.sh`
 - This fork's GitHub URL, `Fork-Hazel`, which is the repository name

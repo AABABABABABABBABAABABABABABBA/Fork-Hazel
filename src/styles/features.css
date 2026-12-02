@@ -140,15 +140,27 @@
     font-size: clamp(23px, 4vw, 34px);
 }
 
+.skills-window {
+    margin-top: 18px;
+}
+
+.skills-window .window-body {
+    padding: 28px;
+}
+
+.skills-window h2 {
+    font-size: clamp(36px, 5vw, 56px);
+}
+
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
     text-align: left;
 }
 
 .skill-group {
-    padding: 10px 12px;
+    padding: 14px;
     border: 1px dashed var(--mid-pink);
     background: var(--pale-pink);
 }
@@ -156,17 +168,26 @@
 .skill-group h3 {
     margin: 0;
     font-family: var(--display);
-    font-size: 18px;
+    font-size: 22px;
 }
 
-.skill-group ul {
-    margin: 8px 0 0;
-    padding-left: 18px;
-    list-style: disc;
+.skill-group ul,
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-.skill-group li + li {
-    margin-top: 4px;
+.skill-chips li {
+    padding: 4px 8px;
+    border: 1px solid var(--mid-pink);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.35;
 }
 
 .about-content h3 {
@@ -225,65 +246,69 @@
 }
 
 :root[data-theme="dark"] {
-    --ink: #f7d5e4;
-    --deep-pink: #f2a3c2;
-    --hot-pink: #d48aaa;
-    --mid-pink: #8d4d68;
-    --soft-pink: #2c1d25;
-    --pale-pink: #3a2530;
-    --cream: #1a1216;
-    --white: #24181e;
-    --green: #8dca93;
-    --shadow: #12090d;
+    --ink: #e7f6ec;
+    --deep-pink: #8ddeaf;
+    --hot-pink: #4caf78;
+    --mid-pink: #2f6b48;
+    --soft-pink: #12261b;
+    --pale-pink: #1a3326;
+    --cream: #0c1a12;
+    --white: #102018;
+    --green: #7dcea0;
+    --shadow: #06140c;
     color-scheme: dark;
 }
 
 :root[data-theme="dark"] body {
-    background-color: #1a1216;
-    background-image:
-        radial-gradient(#4a2c3a 1px, transparent 1px),
-        radial-gradient(#2a1c22 1px, transparent 1px),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-        linear-gradient(315deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%);
+    background-color: #07140c;
+    background-image: url("/bg/money-dark.svg");
 }
 
 :root[data-theme="dark"] body::before {
-    background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 30%);
+    background: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.08) 45%);
 }
 
 :root[data-theme="dark"] .site-header,
 :root[data-theme="dark"] .projects-heading,
 :root[data-theme="dark"] .blog-heading {
     background:
-        linear-gradient(90deg, rgba(36, 24, 30, 0.96), rgba(44, 29, 37, 0.94)),
-        repeating-linear-gradient(0deg, transparent 0 5px, rgba(242, 163, 194, 0.06) 5px 6px);
+        linear-gradient(90deg, rgba(16, 32, 24, 0.96), rgba(18, 42, 30, 0.94)),
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(125, 206, 160, 0.06) 5px 6px);
 }
 
-:root[data-theme="dark"] .welcome-window .window-body {
+:root[data-theme="dark"] .welcome-window .window-body,
+:root[data-theme="dark"] .blog-post .post-content {
     background:
-        linear-gradient(rgba(44, 29, 37, 0.96), rgba(44, 29, 37, 0.96)),
-        repeating-linear-gradient(0deg, transparent 0 23px, #4a2c3a 23px 24px);
+        linear-gradient(rgba(18, 38, 27, 0.97), rgba(18, 38, 27, 0.97)),
+        repeating-linear-gradient(0deg, transparent 0 23px, #1e4630 23px 24px);
 }
 
 :root[data-theme="dark"] .commit-link,
 :root[data-theme="dark"] .cool-links small {
-    color: #d7a8bc;
+    color: #b7dcc4;
 }
 
 :root[data-theme="dark"] .screen {
-    background: #2a2416;
-    box-shadow: inset 4px 4px #5a3a4a;
+    background: #102418;
+    box-shadow: inset 4px 4px #2f6b48;
 }
 
-:root[data-theme="dark"] .tag-list li {
-    background: rgba(58, 37, 48, 0.95);
-    color: var(--deep-pink);
+:root[data-theme="dark"] .tag-list li,
+:root[data-theme="dark"] .skill-chips li {
+    background: var(--white);
+    color: var(--ink);
 }
 
 :root[data-theme="dark"] .avatar {
     background:
-        radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.28) 0 2px, transparent 3px),
-        linear-gradient(135deg, #4a3040, #2a1c24);
+        radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.2) 0 2px, transparent 3px),
+        linear-gradient(135deg, #1a3326, #102018);
+}
+
+@media (max-width: 1100px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 650px) {

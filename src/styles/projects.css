@@ -12,8 +12,8 @@
     padding: 24px 28px;
     overflow: hidden;
     background:
-        linear-gradient(90deg, rgba(255, 251, 253, 0.96), rgba(249, 219, 231, 0.94)),
-        repeating-linear-gradient(0deg, transparent 0 5px, rgba(184, 95, 134, 0.06) 5px 6px);
+        linear-gradient(90deg, rgba(247, 252, 248, 0.96), rgba(220, 242, 226, 0.94)),
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(31, 107, 58, 0.06) 5px 6px);
 }
 
 .projects-heading::after {
@@ -53,7 +53,7 @@
     min-width: 94px;
     padding: 12px;
     border: 1px dashed var(--deep-pink);
-    background: rgba(255, 241, 246, 0.8);
+    background: var(--pale-pink);
     text-align: center;
 }
 
@@ -200,6 +200,6 @@
 .project-links small {
     padding-left: 6px;
     border-left: 1px solid var(--mid-pink);
-    color: #8c6678;
+    color: #3d6b4f;
     font-size: 9px;
 }
