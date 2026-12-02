@@ -43,7 +43,8 @@ export async function loadButtons(): Promise<Button[]> {
                     {
                         src: `/88x31/${encodeURIComponent(button.file)}`,
                         href: button.href,
-                        iframe: button.iframe ?? false
+                        iframe: button.iframe ?? false,
+                        alt: button.alt
                     }
                 ];
             }

@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Languages",
+        "items": ["TypeScript", "JavaScript", "HTML", "CSS", "SQL", "Bash", "JSON"]
+    },
+    {
+        "name": "Frontend",
+        "items": [
+            "Astro",
+            "React",
+            "Responsive layout",
+            "CSS layout",
+            "Accessible UI",
+            "Forms",
+            "Semantic HTML"
+        ]
+    },
+    {
+        "name": "Backend",
+        "items": [
+            "Node.js",
+            "HTTP APIs",
+            "REST",
+            "Request validation",
+            "Server rendering",
+            "Auth basics",
+            "JSON payloads"
+        ]
+    },
+    {
+        "name": "Databases",
+        "items": ["PostgreSQL", "SQLite", "Redis", "Schema design", "JSON documents", "Migrations"]
+    },
+    {
+        "name": "Cloud and ops",
+        "items": [
+            "Linux",
+            "NixOS",
+            "Docker",
+            "Cloudflare",
+            "GitHub Actions",
+            "HTTPS",
+            "Caching",
+            "Reverse proxies"
+        ]
+    },
+    {
+        "name": "Testing",
+        "items": ["Typecheck", "Lint", "Unit tests", "Browser checks", "Feed checks", "API checks"]
+    },
+    {
+        "name": "Tooling",
+        "items": ["Git", "pnpm", "Vite", "Biome", "Sharp", "VS Code", "ES modules"]
+    },
+    {
+        "name": "Practices",
+        "items": [
+            "API design",
+            "Content modeling",
+            "Performance",
+            "Caching strategy",
+            "Responsive design",
+            "Documentation"
+        ]
+    }
+]

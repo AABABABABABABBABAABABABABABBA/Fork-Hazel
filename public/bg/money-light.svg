@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140">
+  <rect width="240" height="140" fill="#b7d7b0"/>
+  <text x="8" y="16" fill="#2f7d49" font-family="Georgia, serif" font-size="14">$</text>
+  <text x="214" y="134" fill="#2f7d49" font-family="Georgia, serif" font-size="14">$</text>
+  <rect x="18" y="22" width="204" height="96" rx="8" fill="#e7f6ec" stroke="#1b6b3a" stroke-width="3"/>
+  <rect x="28" y="32" width="184" height="76" rx="4" fill="none" stroke="#7dba8a" stroke-width="2"/>
+  <circle cx="70" cy="70" r="16" fill="none" stroke="#1b6b3a" stroke-width="2"/>
+  <circle cx="170" cy="70" r="16" fill="none" stroke="#1b6b3a" stroke-width="2"/>
+  <text x="120" y="82" text-anchor="middle" fill="#1b6b3a" font-family="Georgia, serif" font-size="42" font-weight="700">$</text>
+  <text x="40" y="48" fill="#3d8f58" font-family="JetBrains Mono, monospace" font-size="10">100</text>
+  <text x="176" y="100" fill="#3d8f58" font-family="JetBrains Mono, monospace" font-size="10">100</text>
+</svg>

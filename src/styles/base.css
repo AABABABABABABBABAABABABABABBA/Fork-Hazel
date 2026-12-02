@@ -1,14 +1,14 @@
 :root {
-    --ink: #61364a;
-    --deep-pink: #b85f86;
-    --hot-pink: #e5a0bd;
-    --mid-pink: #f1bfd3;
-    --soft-pink: #f9dbe7;
-    --pale-pink: #fff1f6;
-    --cream: #fff8fa;
-    --white: #fffbfd;
-    --green: #75b77b;
-    --shadow: #d9a9bd;
+    --ink: #143428;
+    --deep-pink: #1b6b3a;
+    --hot-pink: #3d9a62;
+    --mid-pink: #b7dcc4;
+    --soft-pink: #e7f6ec;
+    --pale-pink: #f4fbf6;
+    --cream: #f7fcf8;
+    --white: #fbfffc;
+    --green: #2f8f4e;
+    --shadow: #8fbf9e;
     --mono: "DM Mono", monospace;
     --pixel: "VT323", monospace;
     --display: "DotGothic16", sans-serif;
@@ -28,22 +28,10 @@ body {
     color: var(--ink);
     font-family: var(--mono);
     font-size: 13px;
-    background-color: #fbe4ee;
-    background-image:
-        radial-gradient(#eab7cc 1px, transparent 1px),
-        radial-gradient(#fffafd 1px, transparent 1px),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.6) 25%, transparent 25%),
-        linear-gradient(315deg, rgba(255, 255, 255, 0.6) 25%, transparent 25%);
-    background-position:
-        0 0,
-        8px 8px,
-        0 0,
-        0 0;
-    background-size:
-        16px 16px,
-        16px 16px,
-        28px 28px,
-        28px 28px;
+    background-color: #b7d7b0;
+    background-image: url("/bg/money-light.svg");
+    background-repeat: repeat;
+    background-size: 240px 140px;
     cursor:
         url("/cursor.png") 3 2,
         auto;
@@ -55,7 +43,7 @@ body::before {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 30%);
+    background: linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 40%);
 }
 
 a {
@@ -93,8 +81,8 @@ textarea {
     padding: 26px 38px;
     overflow: hidden;
     background:
-        linear-gradient(90deg, rgba(255, 251, 253, 0.92), rgba(253, 225, 236, 0.9)),
-        repeating-linear-gradient(0deg, transparent 0 5px, rgba(184, 95, 134, 0.06) 5px 6px);
+        linear-gradient(90deg, rgba(247, 252, 248, 0.96), rgba(220, 242, 226, 0.94)),
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(31, 107, 58, 0.06) 5px 6px);
 }
 
 .site-nav {
@@ -133,7 +121,7 @@ textarea {
 
 .commit-link {
     margin-left: 6px;
-    color: #8c6678;
+    color: #3d6b4f;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -182,6 +170,10 @@ h1 {
 
 h1 span {
     color: var(--deep-pink);
+}
+
+h1 span.header-name {
+    color: inherit;
 }
 
 .subtitle {

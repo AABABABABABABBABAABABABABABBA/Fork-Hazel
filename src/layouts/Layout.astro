@@ -15,10 +15,9 @@ const {
     type = "profile",
     title = site.meta.title
 } = Astro.props;
-Astro.response.headers.set("Cache-Control", "no-store, max-age=0");
-Astro.response.headers.set("CDN-Cache-Control", "no-store");
 const canonicalUrl = new URL(Astro.url.pathname, site.meta.siteUrl).toString();
 const socialImageUrl = new URL(image, site.meta.siteUrl).toString();
+const personId = `${site.meta.siteUrl}/#${site.person.name.toLowerCase()}`;
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -29,7 +28,7 @@ const jsonLd = {
             name: site.meta.title,
             description: site.meta.description,
             inLanguage: "en",
-            author: { "@id": `${site.meta.siteUrl}/#hazel` }
+            author: { "@id": personId }
         },
         {
             "@type": "ProfilePage",
@@ -37,11 +36,11 @@ const jsonLd = {
             url: site.meta.siteUrl,
             name: site.meta.title,
             description: site.meta.description,
-            mainEntity: { "@id": `${site.meta.siteUrl}/#hazel` }
+            mainEntity: { "@id": personId }
         },
         {
             "@type": "Person",
-            "@id": `${site.meta.siteUrl}/#hazel`,
+            "@id": personId,
             name: site.person.name,
             alternateName: site.person.alternateName,
             email: site.person.email,
@@ -53,11 +52,31 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
         <meta name="theme-color" content={site.meta.themeColor} />
+        <script is:inline>
+            (function () {
+                var storageKey = "kayte-theme";
+                var darkColor = "#102418";
+                try {
+                    var stored = localStorage.getItem(storageKey);
+                    var dark =
+                        stored === "dark" ||
+                        (stored !== "light" &&
+                            window.matchMedia("(prefers-color-scheme: dark)").matches);
+                    document.documentElement.dataset.theme = dark ? "dark" : "light";
+                    if (dark) {
+                        var theme = document.querySelector('meta[name="theme-color"]');
+                        if (theme) theme.setAttribute("content", darkColor);
+                    }
+                } catch (error) {
+                    document.documentElement.dataset.theme = "light";
+                }
+            })();
+        </script>
         <meta name="description" content={description} />
         <meta name="author" content={site.meta.author} />
         <meta name="keywords" content={site.meta.keywords.join(", ")} />
@@ -66,6 +85,7 @@ const jsonLd = {
         <link rel="canonical" href={canonicalUrl} />
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
+        <link rel="preload" href="/api/content" as="fetch" crossorigin="anonymous" />
         <link
             rel="alternate"
             type="application/rss+xml"
@@ -97,14 +117,14 @@ const jsonLd = {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={site.meta.imageAlt} />
-        <meta property="profile:username" content={site.person.alternateName} />
+        <meta name="profile:username" content={site.person.alternateName} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={socialImageUrl} />
         <meta name="twitter:image:alt" content={site.meta.imageAlt} />
-        <meta name="twitter:creator" content="@hazelcaffed" />
+        <meta name="twitter:creator" content={site.meta.twitterCreator} />
 
         <title>{title}</title>
         <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
@@ -117,7 +137,14 @@ const jsonLd = {
         <script async src="https://scripts.simpleanalyticscdn.com/latest.js" is:inline></script>
     </head>
     <body>
+        <a class="skip-link" href="#content">Skip to content</a>
+        <noscript>
+            <p class="noscript-note">
+                Page text loads from /api/content. Enable JavaScript to read it.
+            </p>
+        </noscript>
         <slot />
+        <button class="back-to-top" type="button" data-back-to-top>Top</button>
         <script
             src="/oneko.js"
             data-cat="/oneko.gif"
@@ -160,6 +187,11 @@ const jsonLd = {
             }
 
             initializeKonamiCode();
+        </script>
+        <script>
+            import { bootSite } from "../scripts/render-site";
+
+            bootSite();
         </script>
     </body>
 </html>

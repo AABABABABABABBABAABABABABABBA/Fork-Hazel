@@ -9,7 +9,7 @@
     overflow: hidden;
     background:
         linear-gradient(35deg, transparent 35%, rgba(255, 255, 255, 0.8) 36% 40%, transparent 41%),
-        linear-gradient(135deg, #8f6ca7, #f39bc3 50%, #ffe5b8);
+        linear-gradient(135deg, #1b6b3a, #7dcea0 50%, #e7f6c8);
     box-shadow: 3px 3px 0 var(--mid-pink);
     text-decoration: none;
 }
@@ -82,7 +82,7 @@
     display: block;
     min-height: 16px;
     margin-top: 5px;
-    color: #8c6678;
+    color: #3d6b4f;
     line-height: 1.4;
 }
 
@@ -177,7 +177,7 @@
 
 .cool-links small {
     margin-top: 2px;
-    color: #8c6678;
+    color: #3d6b4f;
     font-size: 9px;
     overflow-wrap: anywhere;
 }

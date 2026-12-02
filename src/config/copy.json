@@ -1,0 +1,94 @@
+{
+    "nav": {
+        "about": "About",
+        "projects": "Projects",
+        "blog": "Blog",
+        "contact": "Contact",
+        "guestbook": "Guestbook",
+        "mirror": "File Mirror",
+        "menu": "Menu"
+    },
+    "theme": {
+        "dark": "Dark mode",
+        "light": "Light mode",
+        "darkColor": "#102418",
+        "lightColor": "#c5e6c8"
+    },
+    "profile": {
+        "avatarDiscord": "Show Kayte's Discord avatar",
+        "avatarProfile": "Show Kayte's profile picture",
+        "avatarAlt": "Kayte's profile picture",
+        "titleDiscord": "Click to show Discord avatar",
+        "titleProfile": "Click to show profile picture",
+        "pronounsLabel": "pronouns",
+        "statusLabel": "status",
+        "lastUpdate": "last update",
+        "visitorLead": "You are visitor",
+        "visitorSince": "since"
+    },
+    "buttons": {
+        "ownerAlt": "Kayte's website",
+        "copy": "click to copy",
+        "copied": "copied!",
+        "failed": "copy failed",
+        "counterTitle": "Kayte's visitor counter"
+    },
+    "skills": {
+        "eyebrow": "stack",
+        "title": "Skills",
+        "intro": "Languages, frameworks, data, and the tooling around them. Grouped so the stack is easy to scan."
+    },
+    "projects": {
+        "titleTag": "Projects | Kayte",
+        "eyebrow": "selected work",
+        "title": "Projects",
+        "intro": "Tools, sites, and experiments. Search by name, stack, or what the project does.",
+        "countLabel": "projects",
+        "filterLabel": "Filter projects",
+        "filterPlaceholder": "Search name, stack, or description",
+        "empty": "No projects match that search.",
+        "label": "project",
+        "demo": "Demo",
+        "repository": "Repository",
+        "preview": "Preview of {name}"
+    },
+    "blog": {
+        "titleTag": "Blog | Kayte",
+        "eyebrow": "notes",
+        "title": "Blog",
+        "description": "Notes on building software, systems, and the tools I use.",
+        "subscribe": "Subscribe",
+        "rss": "RSS",
+        "atom": "Atom",
+        "json": "JSON",
+        "read": "Read post",
+        "empty": "No posts yet. Check back soon!",
+        "back": "Back to all posts",
+        "tags": "Tags",
+        "copyLink": "Copy link",
+        "copied": "Copied",
+        "missing": "That post is unavailable right now.",
+        "cover": "Cover for {name}"
+    },
+    "contact": {
+        "titleTag": "Contact | Kayte",
+        "eyebrow": "say hello",
+        "title": "Contact",
+        "intro": "Send a note about a project, a bug, or a question. I read every message.",
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "submit": "Send message",
+        "sending": "Sending...",
+        "success": "Message received. Thanks for writing.",
+        "error": "Could not send that message. Try again in a moment.",
+        "invalid": "Add a name, a real email, and a message.",
+        "limited": "Too many messages. Try again later.",
+        "copyEmail": "Copy email",
+        "emailCopied": "Email copied"
+    },
+    "status": {
+        "loading": "Loading…",
+        "unavailable": "Content is unavailable right now."
+    }
+}

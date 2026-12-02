@@ -19,9 +19,18 @@ export type ShortUrl = {
     visits: UrlVisit[];
 };
 
+export type ContactMessage = {
+    id: string;
+    name: string;
+    email: string;
+    message: string;
+    createdAt: string;
+};
+
 export type SiteData = {
     lastUpdate: LastUpdate;
     urls: Record<string, ShortUrl>;
+    messages: ContactMessage[];
 };
 
 const defaultData: SiteData = {
@@ -29,7 +38,8 @@ const defaultData: SiteData = {
         text: "Welcome to my website!",
         updatedAt: new Date(0).toISOString()
     },
-    urls: {}
+    urls: {},
+    messages: []
 };
 const lockFile = `${siteDataFile}.lock`;
 const reservedVanities = new Set([
@@ -42,6 +52,7 @@ const reservedVanities = new Set([
     "oneko.gif",
     "oneko.js",
     "pfp.png",
+    "contact",
     "projects",
     "rss.xml",
     "robots.txt"
@@ -57,6 +68,18 @@ function sleep(milliseconds: number): Promise<void> {
 /**
  * Prevents malformed or manually edited JSON from leaking invalid top-level state to callers.
  */
+function isContactMessage(value: unknown): value is ContactMessage {
+    if (!value || typeof value !== "object") return false;
+    const message = value as Partial<ContactMessage>;
+    return (
+        typeof message.id === "string" &&
+        typeof message.name === "string" &&
+        typeof message.email === "string" &&
+        typeof message.message === "string" &&
+        typeof message.createdAt === "string"
+    );
+}
+
 function normalizeData(value: unknown): SiteData {
     if (!value || typeof value !== "object") return structuredClone(defaultData);
     const candidate = value as Partial<SiteData>;
@@ -74,7 +97,10 @@ function normalizeData(value: unknown): SiteData {
                     ? lastUpdate.updatedAt
                     : defaultData.lastUpdate.updatedAt
         },
-        urls: urls && typeof urls === "object" ? (urls as Record<string, ShortUrl>) : {}
+        urls: urls && typeof urls === "object" ? (urls as Record<string, ShortUrl>) : {},
+        messages: Array.isArray(candidate.messages)
+            ? candidate.messages.filter(isContactMessage)
+            : []
     };
 }
 
@@ -144,6 +170,28 @@ async function updateSiteData<T>(mutate: (data: SiteData) => T | Promise<T>): Pr
         const result = await mutate(data);
         await writeSiteData(data);
         return result;
+    });
+}
+
+const maxMessages = 200;
+
+/**
+ * Keeps contact notes on disk without returning them to the public site.
+ */
+export async function saveContactMessage(
+    input: Pick<ContactMessage, "name" | "email" | "message">
+): Promise<void> {
+    await updateSiteData((data) => {
+        data.messages.push({
+            id: crypto.randomUUID(),
+            name: input.name,
+            email: input.email,
+            message: input.message,
+            createdAt: new Date().toISOString()
+        });
+        if (data.messages.length > maxMessages) {
+            data.messages.splice(0, data.messages.length - maxMessages);
+        }
     });
 }
 

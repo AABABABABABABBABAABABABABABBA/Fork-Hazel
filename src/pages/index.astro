@@ -1,23 +1,16 @@
 ---
-import About, { frontmatter } from "../content/about.md";
-import ButtonGrid from "../components/ButtonGrid.astro";
 import Header from "../components/Header.astro";
 import ProfileCard from "../components/ProfileCard.astro";
-import SocialLinks from "../components/SocialLinks.astro";
 import VisitorCounter from "../components/VisitorCounter.astro";
 import Layout from "../layouts/Layout.astro";
-
-const about = frontmatter as {
-    eyebrow: string;
-    title: string;
-};
 ---
 
 <Layout>
     <div class="page-shell">
         <Header />
 
-        <main id="home" class="desktop-grid">
+        <main id="content" aria-busy="true">
+            <div class="desktop-grid">
             <aside class="left-column">
                 <ProfileCard />
                 <VisitorCounter />
@@ -28,14 +21,14 @@ const about = frontmatter as {
                     <div class="window-body">
                         <div class="welcome-heading">
                             <div>
-                                <p class="eyebrow">{about.eyebrow}</p>
-                                <h2>{about.title}</h2>
+                                <p class="eyebrow" data-copy="about.eyebrow"></p>
+                                <h2 data-copy="about.title"></h2>
                             </div>
                             <div class="cat-icon" aria-hidden="true">🐈</div>
                         </div>
                         <div class="divider"></div>
-                        <div class="about-content">
-                            <About />
+                        <div class="about-content" data-render="about">
+                            <p class="loading-copy" data-copy="copy.status.loading"></p>
                         </div>
                     </div>
                 </article>
@@ -44,13 +37,19 @@ const about = frontmatter as {
             <aside class="right-column">
                 <section class="window" id="collections">
                     <div class="window-body">
-                        <div class="button-grid" aria-live="polite">
-                            <ButtonGrid />
+                        <div class="button-grid" aria-live="polite" data-render="buttons">
+                            <p class="loading-copy" data-copy="copy.status.loading"></p>
                         </div>
                     </div>
                 </section>
-                <SocialLinks />
+                <section class="window" id="links">
+                    <div class="window-body cool-links" data-render="links"></div>
+                </section>
             </aside>
+            </div>
+            <section class="window skills-window" data-render="skills">
+                <p class="loading-copy" data-copy="copy.status.loading"></p>
+            </section>
         </main>
     </div>
 </Layout>

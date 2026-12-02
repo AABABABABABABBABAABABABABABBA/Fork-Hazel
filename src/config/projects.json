@@ -1,11 +1,12 @@
 [
     {
         "name": "qwq.sh",
-        "description": "The personal site you are looking at now ^-^",
+        "description": "This website. Astro on the server, with the page copy served from a cached JSON API.",
         "image": "/projects/website.png",
         "demo": "https://qwq.sh",
-        "repo": "https://github.com/hazelcaffe/new-website",
-        "showStars": false
+        "repo": "https://github.com/AABABABABABABBABAABABABABABBA/Fork-Hazel",
+        "showStars": false,
+        "tags": ["typescript", "astro", "node"]
     },
     {
         "name": "nixos-config",
@@ -13,7 +14,8 @@
         "image": "/projects/nixos.png",
         "demo": null,
         "repo": "https://github.com/hazelcaffe/nixos-config",
-        "showStars": false
+        "showStars": false,
+        "tags": ["nixos", "linux"]
     },
     {
         "name": "Veyl",
@@ -21,7 +23,8 @@
         "image": "/projects/veyl.png",
         "demo": "https://veyl.qwq.sh",
         "repo": "https://github.com/hazelcaffe/veyl",
-        "showStars": true
+        "showStars": true,
+        "tags": ["javascript", "typescript"]
     },
     {
         "name": "RokuCLI",
@@ -29,7 +32,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/rokucli",
-        "showStars": false
+        "showStars": false,
+        "tags": ["bash", "cli"]
     },
     {
         "name": "DLj",
@@ -37,7 +41,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/dlj",
-        "showStars": false
+        "showStars": false,
+        "tags": ["cli"]
     },
     {
         "name": "9flare",
@@ -45,7 +50,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/9flare",
-        "showStars": false
+        "showStars": false,
+        "tags": ["ddns", "cloudflare"]
     },
     {
         "name": "gh2fj",
@@ -53,7 +59,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/gh2fj",
-        "showStars": false
+        "showStars": false,
+        "tags": ["node", "git"]
     },
     {
         "name": "sync-forgejo",
@@ -61,7 +68,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/sync-forgejo",
-        "showStars": false
+        "showStars": false,
+        "tags": ["git", "forgejo"]
     },
     {
         "name": "DC-Bypass",
@@ -69,7 +77,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/dc-bypass",
-        "showStars": false
+        "showStars": false,
+        "tags": ["browser", "extension"]
     },
     {
         "name": "Mars",
@@ -77,7 +86,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/mars",
-        "showStars": false
+        "showStars": false,
+        "tags": ["framework"]
     },
     {
         "name": "Fluxis",
@@ -85,7 +95,8 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/fluxis",
-        "showStars": false
+        "showStars": false,
+        "tags": ["discord", "node"]
     },
     {
         "name": "10z",
@@ -93,6 +104,7 @@
         "image": null,
         "demo": null,
         "repo": "https://github.com/hazelcaffe/10z",
-        "showStars": false
+        "showStars": false,
+        "tags": ["game", "javascript"]
     }
 ]

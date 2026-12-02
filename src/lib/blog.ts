@@ -1,8 +1,9 @@
 import type { CollectionEntry } from "astro:content";
+import copy from "../config/copy.json";
 import site from "../config/site.json";
 export type BlogPost = CollectionEntry<"posts">;
 
-export const blogDescription = "I like writing sometimes :p";
+export const blogDescription = copy.blog.description;
 
 export function sortPosts(posts: BlogPost[]): BlogPost[] {
     return posts.toSorted((left, right) => right.data.date.getTime() - left.data.date.getTime());
