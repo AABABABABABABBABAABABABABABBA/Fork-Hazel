@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Frontend",
+        "items": ["TypeScript", "JavaScript", "HTML", "CSS", "Astro"]
+    },
+    {
+        "name": "Backend",
+        "items": ["Node.js", "REST APIs", "Server-rendered pages"]
+    },
+    {
+        "name": "Data",
+        "items": ["JSON content", "SQL", "File-backed storage"]
+    },
+    {
+        "name": "Systems",
+        "items": ["Linux", "NixOS", "Git", "Caching"]
+    }
+]

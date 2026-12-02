@@ -1,31 +1,32 @@
 ---
 import Header from "../components/Header.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import projects from "../config/projects.json";
+import copy from "../config/copy.json";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Projects | Hazel">
+<Layout title={copy.projects.titleTag}>
     <div class="page-shell">
         <Header />
-        <main class="projects-page">
+        <main id="content" class="projects-page" aria-busy="true">
             <header class="projects-heading window">
                 <div class="projects-heading-copy">
-                    <p class="eyebrow">mreow</p>
-                    <h2>Projects</h2>
-                    <p>
-                        I like making things :D
-                        <br>
-                        Not all are great, or useful, but I try!!
-                    </p>
+                    <p class="eyebrow" data-copy="copy.projects.eyebrow"></p>
+                    <h2 data-copy="copy.projects.title"></h2>
+                    <p data-copy="copy.projects.intro"></p>
                 </div>
-                <div class="projects-count" aria-label={`${projects.length} projects`}>
-                    <strong>{String(projects.length).padStart(2, "0")}</strong>
-                    <span>projects</span>
+                <div class="projects-count">
+                    <strong data-project-count>00</strong>
+                    <span data-copy="copy.projects.countLabel"></span>
                 </div>
             </header>
-            <div class="projects-grid">
-                {projects.map((project) => <ProjectCard {...project} />)}
+            <div class="project-toolbar">
+                <label class="project-filter">
+                    <span data-copy="copy.projects.filterLabel"></span>
+                    <input type="search" data-project-filter autocomplete="off" />
+                </label>
+            </div>
+            <div class="projects-grid" data-render="projects">
+                <p class="loading-copy" data-copy="copy.status.loading"></p>
             </div>
         </main>
     </div>

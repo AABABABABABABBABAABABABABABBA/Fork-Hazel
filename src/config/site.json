@@ -1,18 +1,19 @@
 {
     "meta": {
-        "title": "Hazel's Website ^-^",
-        "description": "Hazelcaffe's personal website ^-^",
+        "title": "Kayte's Website",
+        "description": "Kayte is a 15-year-old professional full-stack developer.",
         "themeColor": "#ffd9ea",
         "siteUrl": "https://qwq.sh",
         "locale": "en_US",
-        "author": "Hazelcaffe",
+        "author": "Kayte",
         "image": "/embed.png",
-        "imageAlt": "Hazelcaffe's website preview",
-        "keywords": ["Hazelcaffe"]
+        "imageAlt": "Preview of Kayte's website",
+        "keywords": ["Kayte", "full-stack developer"],
+        "twitterCreator": "@hazelcaffed"
     },
     "person": {
-        "name": "Hazel",
-        "alternateName": "hazelcaffe",
+        "name": "Kayte",
+        "alternateName": "Kayte",
         "email": "mailto:hazel@qwq.sh",
         "sameAs": [
             "https://github.com/hazelcaffe",
@@ -26,16 +27,17 @@
     },
     "header": {
         "url": "https://qwq.sh",
-        "name": "Hazel's",
+        "name": "Kayte's",
         "accent": "website",
-        "subtitle": "˚˖𓍢ִ໋🌷͙֒✧˚.🎀༘⋆ ୭  🧷 ✧ ˚.  ᵎᵎ  🎀"
+        "subtitle": "full-stack developer"
     },
     "profile": {
-        "greeting": "Hi, i'm Hazel!",
-        "summary": "16yo highschool junior with a few nerdy interests.",
-        "pronouns": "she / her"
+        "greeting": "Hi, I'm Kayte!",
+        "summary": "15-year-old professional full-stack developer.",
+        "pronouns": "he / him"
     },
     "stats": {
         "since": "06.09.2026"
-    }
+    },
+    "repository": "https://github.com/AABABABABABABBABAABABABABABBA/Fork-Hazel"
 }

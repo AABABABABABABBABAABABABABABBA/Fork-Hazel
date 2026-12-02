@@ -1,0 +1,59 @@
+---
+import Header from "../components/Header.astro";
+import copy from "../config/copy.json";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={copy.contact.titleTag} description={copy.contact.intro}>
+    <div class="page-shell">
+        <Header />
+        <main id="content" class="contact-page" aria-busy="true">
+            <header class="projects-heading window">
+                <div class="projects-heading-copy">
+                    <p class="eyebrow" data-copy="copy.contact.eyebrow"></p>
+                    <h2 data-copy="copy.contact.title"></h2>
+                    <p data-copy="copy.contact.intro"></p>
+                </div>
+            </header>
+            <section class="window contact-window">
+                <form class="window-body contact-form" data-contact-form novalidate>
+                    <p class="contact-email">
+                        <span data-copy="copy.contact.email"></span>
+                        <a data-email-link href="#contact"></a>
+                        <button type="button" data-copy-email>
+                            <span data-copy="copy.contact.copyEmail"></span>
+                        </button>
+                    </p>
+                    <label>
+                        <span data-copy="copy.contact.name"></span>
+                        <input name="name" autocomplete="name" required maxlength="80" />
+                    </label>
+                    <label>
+                        <span data-copy="copy.contact.email"></span>
+                        <input
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            maxlength="120"
+                        />
+                    </label>
+                    <div class="hp" aria-hidden="true">
+                        <label>
+                            Company
+                            <input name="company" tabindex="-1" autocomplete="off" />
+                        </label>
+                    </div>
+                    <label>
+                        <span data-copy="copy.contact.message"></span>
+                        <textarea name="message" required maxlength="2000" rows="6"></textarea>
+                    </label>
+                    <button type="submit">
+                        <span data-copy="copy.contact.submit"></span>
+                    </button>
+                    <p class="contact-status" data-contact-status role="status"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+</Layout>

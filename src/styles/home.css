@@ -129,9 +129,9 @@
     text-align: center;
 }
 
-.profile-window .lesbian-text {
-    font-size: 16px;
-    white-space: nowrap;
+.profile-window .profile-name {
+    font-size: 18px;
+    white-space: normal;
 }
 
 .small-copy {

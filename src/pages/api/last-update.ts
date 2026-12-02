@@ -2,13 +2,13 @@ import type { APIRoute } from "astro";
 import { readSiteData } from "../../lib/site-data";
 
 /**
- * Returns uncached bot-managed text so profile updates appear without a deployment.
+ * Returns bot-managed text with a short private cache so polling does not refetch every time.
  */
 export const GET: APIRoute = async () => {
     try {
         const data = await readSiteData();
         return Response.json(data.lastUpdate, {
-            headers: { "Cache-Control": "no-store" }
+            headers: { "Cache-Control": "private, max-age=15" }
         });
     } catch (error) {
         console.error("Last update error:", error);

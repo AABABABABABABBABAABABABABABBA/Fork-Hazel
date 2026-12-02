@@ -2,6 +2,7 @@ import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import site from "../config/site.json";
 import { absoluteUrl, blogDescription, escapeXml, postPath, sortPosts } from "../lib/blog";
+import { contentCacheControl } from "../lib/http-cache";
 
 export const GET: APIRoute = async () => {
     const posts = sortPosts(await getCollection("posts"));
@@ -35,6 +36,9 @@ export const GET: APIRoute = async () => {
 </feed>`;
 
     return new Response(body, {
-        headers: { "Content-Type": "application/atom+xml; charset=utf-8" }
+        headers: {
+            "Cache-Control": contentCacheControl,
+            "Content-Type": "application/atom+xml; charset=utf-8"
+        }
     });
 };

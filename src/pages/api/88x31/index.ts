@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
         const buttons = await loadButtons();
 
         return Response.json(buttons, {
-            headers: { "Cache-Control": "no-cache" }
+            headers: { "Cache-Control": "public, max-age=300" }
         });
     } catch (error) {
         console.error("88x31 listing error:", error);

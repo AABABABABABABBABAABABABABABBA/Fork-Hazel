@@ -184,6 +184,10 @@ h1 span {
     color: var(--deep-pink);
 }
 
+h1 span.header-name {
+    color: inherit;
+}
+
 .subtitle {
     margin: 12px 0 0;
     font-family: var(--pixel);

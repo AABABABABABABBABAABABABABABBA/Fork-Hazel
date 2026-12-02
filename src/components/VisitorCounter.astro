@@ -1,11 +1,10 @@
----
-import site from "../config/site.json";
----
-
 <section class="mini-panel pixel-border" data-visitor-counter>
-    <p>You are visitor</p>
+    <p data-copy="copy.profile.visitorLead"></p>
     <div class="counter" role="status" aria-label="Loading unique visitor count">------</div>
-    <p>since {site.stats.since}</p>
+    <p>
+        <span data-copy="copy.profile.visitorSince"></span>
+        <span data-copy="stats.since"></span>
+    </p>
 </section>
 
 <script>

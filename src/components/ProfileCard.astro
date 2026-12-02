@@ -1,14 +1,10 @@
----
-import site from "../config/site.json";
----
-
 <section class="window profile-window" id="about" data-profile-card>
     <div class="window-body">
         <div class="avatar-wrap">
             <button
                 class="avatar"
                 type="button"
-                aria-label="Show Hazel's Discord avatar"
+                aria-label="Show Discord avatar"
                 title="Click to show Discord avatar"
                 data-avatar-button
             >
@@ -26,36 +22,36 @@ import site from "../config/site.json";
             </button>
         </div>
 
-        <h2 class="lesbian-text" aria-label={site.profile.greeting}>
-            <span aria-hidden="true" set:html={site.profile.greeting} />
-        </h2>
-        <p class="small-copy">{site.profile.summary}</p>
+        <h2 class="profile-name" data-copy="profile.greeting"></h2>
+        <p class="small-copy" data-copy="profile.summary"></p>
 
         <dl class="profile-facts">
             <div>
-                <dt>pronouns</dt>
-                <dd class="trans-text">
-                    <span
-                        aria-hidden="true"
-                        set:html={site.profile.pronouns}
-                    />
-                    <span class="sr-only">{site.profile.pronouns}</span>
-                </dd>
+                <dt data-copy="copy.profile.pronounsLabel"></dt>
+                <dd data-copy="profile.pronouns"></dd>
             </div>
             <div>
-                <dt>status</dt>
+                <dt data-copy="copy.profile.statusLabel"></dt>
                 <dd data-discord-status>checking discord...</dd>
             </div>
         </dl>
 
         <aside class="last-update" data-last-update hidden>
-            <strong>last update</strong>
+            <strong data-copy="copy.profile.lastUpdate"></strong>
             <p></p>
         </aside>
     </div>
 </section>
 
 <script>
+    type ProfileLabels = {
+        avatarDiscord: string;
+        avatarProfile: string;
+        avatarAlt: string;
+        titleDiscord: string;
+        titleProfile: string;
+    };
+
     type DiscordData = {
         avatarUrl: string | null;
         statusText: string | null;
@@ -66,6 +62,14 @@ import site from "../config/site.json";
         updatedAt: string;
     };
 
+    const fallbackLabels: ProfileLabels = {
+        avatarDiscord: "Show Discord avatar",
+        avatarProfile: "Show profile picture",
+        avatarAlt: "Profile picture",
+        titleDiscord: "Click to show Discord avatar",
+        titleProfile: "Click to show profile picture"
+    };
+
     for (const card of document.querySelectorAll<HTMLElement>("[data-profile-card]")) {
         const avatarButton = card.querySelector<HTMLButtonElement>("[data-avatar-button]");
         const avatarImage = card.querySelector<HTMLImageElement>("[data-avatar-image]");
@@ -73,26 +77,53 @@ import site from "../config/site.json";
         const status = card.querySelector<HTMLElement>("[data-discord-status]");
         const lastUpdate = card.querySelector<HTMLElement>("[data-last-update]");
         const lastUpdateText = lastUpdate?.querySelector("p");
+        let labels = fallbackLabels;
+        let discordAvatar: string | null = null;
+        let showingDiscord = false;
 
-        function renderAvatar() {
+        function showLocalAvatar() {
             if (!avatarButton || !avatarImage || !avatarFallback) return;
-
-            avatarButton.ariaLabel = "Show Hazel's profile picture";
-            avatarButton.title = "Click to show profile picture";
-
+            showingDiscord = false;
             avatarImage.src = "/pfp.png";
-            avatarImage.alt = "Hazel's profile picture";
+            avatarImage.alt = labels.avatarAlt;
+            avatarButton.ariaLabel = labels.avatarDiscord;
+            avatarButton.title = labels.titleDiscord;
             avatarImage.hidden = false;
             avatarFallback.hidden = true;
         }
 
+        function showDiscordAvatar() {
+            if (!avatarButton || !avatarImage || !discordAvatar) return;
+            showingDiscord = true;
+            avatarImage.src = discordAvatar;
+            avatarImage.alt = labels.avatarAlt;
+            avatarButton.ariaLabel = labels.avatarProfile;
+            avatarButton.title = labels.titleProfile;
+            avatarImage.hidden = false;
+        }
+
+        avatarButton?.addEventListener("click", () => {
+            if (showingDiscord) showLocalAvatar();
+            else showDiscordAvatar();
+        });
+
+        document.addEventListener("site-content", (event) => {
+            const detail = (
+                event as CustomEvent<{ copy: { profile: ProfileLabels } }>
+            ).detail;
+            labels = detail.copy.profile;
+            if (showingDiscord) showDiscordAvatar();
+            else showLocalAvatar();
+        });
+
         async function pollDiscord() {
             try {
-                const response = await fetch("/api/discord", { cache: "no-store" });
+                const response = await fetch("/api/discord");
                 const data: DiscordData & { error?: string } = await response.json();
                 if (!response.ok) throw new Error(data.error || "Discord unavailable");
+                discordAvatar = data.avatarUrl;
                 if (status) status.textContent = data.statusText || "no custom status";
-                renderAvatar();
+                if (!showingDiscord) showLocalAvatar();
             } catch (error) {
                 if (status) {
                     status.textContent =
@@ -105,7 +136,7 @@ import site from "../config/site.json";
 
         async function loadLastUpdate() {
             try {
-                const response = await fetch("/api/last-update", { cache: "no-store" });
+                const response = await fetch("/api/last-update");
                 const data: LastUpdate & { error?: string } = await response.json();
                 if (!response.ok) throw new Error(data.error || "Last update unavailable");
                 if (!lastUpdate || !lastUpdateText) return;
@@ -117,6 +148,7 @@ import site from "../config/site.json";
             }
         }
 
+        showLocalAvatar();
         void loadLastUpdate();
         void pollDiscord();
         window.setInterval(loadLastUpdate, 30_000);

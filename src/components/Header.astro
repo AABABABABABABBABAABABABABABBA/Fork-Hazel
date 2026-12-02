@@ -1,44 +1,57 @@
 ---
-import { execFileSync } from "node:child_process";
 import site from "../config/site.json";
-
-let commit = process.env.GITHUB_SHA?.slice(0, 7) || "source";
-try {
-    commit = execFileSync("git", ["rev-parse", "--short=7", "HEAD"], {
-        encoding: "utf8"
-    }).trim();
-} catch {
-    // Deployments without Git metadata retain a useful source link.
-}
-
-const commitUrl =
-    commit === "source"
-        ? "https://github.com/hazelcaffe"
-        : `https://github.com/hazelcaffe/new-website/commit/${commit}`;
 ---
 
-<header class="site-header pixel-border">
+<header class="site-header pixel-border" data-site-header>
     <div class="header-copy">
         <p class="eyebrow">
-            {site.header.url}
-            <a class="commit-link" href={commitUrl} target="_blank" rel="noreferrer">{commit}</a>
+            <span data-copy="header.url"></span>
+            <a class="commit-link" data-commit href={site.repository}></a>
         </p>
-        <h1>{site.header.name} <span>{site.header.accent}</span></h1>
-        <p class="subtitle">{site.header.subtitle}</p>
+        <h1>
+            <span class="header-name" data-copy="header.name"></span>
+            <span data-copy="header.accent"></span>
+        </h1>
+        <p class="subtitle" data-copy="header.subtitle"></p>
     </div>
-    <nav class="site-nav" aria-label="Main navigation">
-        <div class="site-nav-row">
-            <a href="/">About</a>
-            <a href="/projects">Projects</a>
-            <a href="/blog">Blog</a>
-        </div>
-        <div class="site-nav-row">
-            <a href="https://hazelcaffe.atabook.org" target="_blank" rel="noreferrer"
-                >Guestbook</a
+    <div class="header-actions">
+        <div class="header-toolbar">
+            <button
+                type="button"
+                class="theme-toggle"
+                data-theme-toggle
+                aria-pressed="false"
             >
-            <a href="https://dl.qwq.sh" target="_blank" rel="noreferrer">File Mirror</a>
+                <span data-copy="copy.theme.dark">Dark mode</span>
+            </button>
+            <button
+                type="button"
+                class="nav-toggle"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="site-nav"
+            >
+                <span data-copy="copy.nav.menu">Menu</span>
+            </button>
         </div>
-    </nav>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <div class="site-nav-row">
+                <a href="/" data-nav data-copy="copy.nav.about">About</a>
+                <a href="/projects" data-nav data-copy="copy.nav.projects">Projects</a>
+                <a href="/blog" data-nav data-copy="copy.nav.blog">Blog</a>
+                <a href="/contact" data-nav data-copy="copy.nav.contact">Contact</a>
+            </div>
+            <div class="site-nav-row">
+                <a
+                    href="https://hazelcaffe.atabook.org"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-copy="copy.nav.guestbook">Guestbook</a>
+                <a href="https://dl.qwq.sh" target="_blank" rel="noreferrer" data-copy="copy.nav.mirror"
+                    >File Mirror</a>
+            </div>
+        </nav>
+    </div>
     <div class="header-doodles" aria-hidden="true">
         <span class="sparkle s1">+</span>
         <span class="sparkle s2">*</span>

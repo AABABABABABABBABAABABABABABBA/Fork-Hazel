@@ -1,0 +1,28 @@
+{
+    "eyebrow": "full stack",
+    "title": "From the interface to the server.",
+    "sections": [
+        {
+            "heading": "About",
+            "paragraphs": [
+                "I'm Kayte, a 15-year-old professional full-stack developer. I take a product from the screen a person uses through the API and the data behind it.",
+                "Most of my work is TypeScript on the web: interfaces, request handlers, and the small pieces of infrastructure that keep a site fast."
+            ]
+        },
+        {
+            "heading": "How I build",
+            "items": [
+                "Interfaces that stay usable on a phone and a desktop",
+                "Small HTTP APIs with predictable responses",
+                "Content kept in data files instead of copied into the page",
+                "Caching so repeat visits do not redo the same work"
+            ]
+        },
+        {
+            "heading": "Also on the desk",
+            "paragraphs": [
+                "I like understanding the machine under the app, so I spend time with Linux and homelab gear. Music and the occasional game still get a turn."
+            ]
+        }
+    ]
+}
